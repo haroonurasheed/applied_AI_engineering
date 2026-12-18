@@ -137,7 +137,7 @@ validates locally instead.
 | Who runs the tool | Your application code, in-process | An MCP server (separate process or service) |
 | Reuse | Tool definitions live in one app | One server serves many apps/models |
 | Discovery | You hard-code the tool list | Client lists tools from the server at runtime |
-| Relationship | MCP does not replace it: an MCP client still passes the discovered tools to the model *via function calling* and relays the calls to the server |
+| Relationship (built in module 05: `remote_tools`) | MCP does not replace it: an MCP client still passes the discovered tools to the model *via function calling* and relays the calls to the server |
 
 ## 6. Security considerations
 

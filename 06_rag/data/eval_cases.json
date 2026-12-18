@@ -1,0 +1,18 @@
+[
+  {"question": "How many days do I have to return an item?", "expected_source": "returns.md", "must_contain": "30 days"},
+  {"question": "When will my refund be issued?", "expected_source": "returns.md", "must_contain": "5 business days"},
+  {"question": "What does return shipping cost for a change of mind?", "expected_source": "returns.md", "must_contain": "4.90 euros"},
+  {"question": "How much does express delivery cost?", "expected_source": "shipping.md", "must_contain": "9.90 euros"},
+  {"question": "Until what time can I order for same day dispatch?", "expected_source": "shipping.md", "must_contain": "14:00"},
+  {"question": "Do you ship outside the European Union?", "expected_source": "shipping.md", "must_contain": "not available"},
+  {"question": "How long is the warranty on electronics?", "expected_source": "warranty.md", "must_contain": "24 month"},
+  {"question": "Is water damage covered by the warranty?", "expected_source": "warranty.md", "must_contain": "water damage"},
+  {"question": "How long do you keep order records?", "expected_source": "privacy.md", "must_contain": "7 years"},
+  {"question": "How do I request deletion of my account?", "expected_source": "privacy.md", "must_contain": "30 days"},
+  {"question": "How long is the password reset link valid?", "expected_source": "accounts.md", "must_contain": "60 minutes"},
+  {"question": "What happens after failed sign-in attempts?", "expected_source": "accounts.md", "must_contain": "locked"},
+  {"question": "Which payment methods do you accept?", "expected_source": "payments.md", "must_contain": "PayPal"},
+  {"question": "Where can I download an invoice?", "expected_source": "payments.md", "must_contain": "Invoices for past orders"},
+  {"question": "What is the capital of Australia?"},
+  {"question": "Explain quantum entanglement of photons"}
+]

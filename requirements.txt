@@ -7,3 +7,7 @@ pydantic>=2.7        # module 01: data validation and serialization
 openai>=3.0           # module 02: official OpenAI SDK (tested with 3.74)
 anthropic>=2.0        # module 02: official Anthropic SDK (tested with 2.23)
 pydantic-settings>=2.4  # module 02: typed settings from environment / .env
+mcp>=2.0              # module 05: official MCP Python SDK (v2 API; tested with 2.3)
+jsonschema>=4.20      # module 05: validate arguments against a server's JSON Schema (also an mcp dependency)
+anyio>=4.0            # module 05: async primitives used with the MCP SDK (also an mcp dependency)
+numpy>=2.0            # module 06: in-memory vector index (tested with 2.5)
