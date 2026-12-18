@@ -1,0 +1,41 @@
+# Tooling configuration only. This repo is a collection of learning/portfolio
+# modules, not a single installable package, so there is no [build-system].
+
+[project]
+name = "applied-ai-engineering"
+version = "0.1.0"
+description = "Applied AI Engineering portfolio: LLM APIs, tools, agents, MCP, RAG, FastAPI."
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+# Numbered module directories are not valid Python package names, so use
+# importlib mode and let each module keep its own tests/ folder.
+addopts = "-ra --import-mode=importlib -m \"not integration\""
+testpaths = ["."]
+python_files = ["test_*.py"]
+markers = [
+    "integration: calls a real external API (needs credentials; skipped by default)",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "SIM", "D"]
+ignore = ["D203", "D213"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["D"]
+# Numbered example files (01_*.py) are intentionally not valid module names.
+"**/src/[0-9]*.py" = ["N999"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Tests are intentionally untyped (fixtures load numbered modules dynamically).
+exclude = ["/tests/", "^\\.venv/"]
+ignore_missing_imports = true

@@ -1,0 +1,80 @@
+# applied-ai-engineering
+
+A practical portfolio demonstrating the skills of an **Applied AI Engineer**: building
+reliable, tested software around large language models.
+
+> **Status:** scaffolding and modules 01–03 complete. Modules are implemented one at a time — see the
+> [roadmap](docs/roadmap.md).
+
+## What this repository demonstrates
+
+| # | Module | Skill demonstrated |
+|---|--------|--------------------|
+| 01 | [`01_python_foundations`](01_python_foundations/) | Typed, modular Python for AI work: config, data models, async basics |
+| 02 | [`02_llm_apis`](02_llm_apis/) | OpenAI and Anthropic Claude API integration behind a common interface |
+| 03 | [`03_function_calling`](03_function_calling/) | Tool schemas, model-requested tool calls, safe execution |
+| 04 | [`04_agents`](04_agents/) | Agent loop, planning, orchestration, stop conditions |
+| 05 | [`05_mcp`](05_mcp/) | Model Context Protocol server and client |
+| 06 | [`06_rag`](06_rag/) | Chunking, embeddings, vector search, grounded answers |
+| 07 | [`07_context_engineering`](07_context_engineering/) | Token budgeting, prompt caching, history compaction |
+| 08 | [`08_fastapi_service`](08_fastapi_service/) | Serving AI features over HTTP with FastAPI (incl. streaming) |
+| 09 | [`09_reliability_logging_testing`](09_reliability_logging_testing/) | Retries, structured logging, mocking LLMs, evaluation tests |
+| 10 | [`10_git_workflow`](10_git_workflow/) | Branching, Conventional Commits, PR and review practice |
+
+Modules 09 and 10 are *cross-cutting*: their practices apply from module 01 onward, and their
+dedicated directories hold the shared utilities and write-ups.
+
+## Repository structure
+
+```
+applied-ai-engineering/
+├── CLAUDE.md                  # Standards and working rules for AI-assisted development
+├── README.md                  # This file
+├── LICENSE                    # MIT License
+├── pyproject.toml             # pytest, ruff, mypy configuration (no packaging)
+├── requirements.txt           # Runtime dependencies (kept minimal)
+├── requirements-dev.txt       # Test and quality tooling
+├── .env.example               # Template of required environment variables
+├── .gitignore                 # Excludes secrets, venvs, caches
+├── docs/
+│   ├── project-overview.md    # Goals, design principles, module dependencies
+│   └── roadmap.md             # Phased plan with acceptance criteria
+└── NN_<module>/               # One directory per topic, each with its own README
+```
+
+## Getting started
+
+Requirements: **Python 3.12+**, Git.
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install --upgrade pip
+pip install -r requirements-dev.txt
+
+cp .env.example .env               # then add your API keys to .env
+```
+
+Verify the toolchain:
+
+```bash
+python --version                   # 3.12.x or later
+pytest                             # no tests yet → "no tests ran" is expected for now
+ruff check .
+```
+
+## Configuration
+
+All credentials come from environment variables, loaded from `.env` (git-ignored).
+See [`.env.example`](.env.example) for the full list. Keys are never hardcoded or logged.
+
+## Development workflow
+
+1. Read [`CLAUDE.md`](CLAUDE.md) for coding, security and testing standards.
+2. Work on one module per branch (`feat/02-llm-apis`).
+3. Run `pytest`, `ruff check .`, `ruff format --check .` and `scripts/typecheck.sh` before committing.
+4. Use Conventional Commits.
+
+## License
+
+Released under the [MIT License](LICENSE).

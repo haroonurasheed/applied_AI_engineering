@@ -1,0 +1,35 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Local data and logs
+*.log
+logs/
+data/raw/
+data/vectorstore/
+chroma/
+*.sqlite3
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

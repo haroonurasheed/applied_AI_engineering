@@ -1,0 +1,9 @@
+# Core runtime dependencies (foundation only).
+# Module-specific packages (openai, anthropic, fastapi, mcp, chromadb, ...)
+# are added in the module that first needs them — see docs/roadmap.md.
+python-dotenv>=1.0
+httpx>=0.27          # module 01: HTTP client (also used by FastAPI TestClient later)
+pydantic>=2.7        # module 01: data validation and serialization
+openai>=3.0           # module 02: official OpenAI SDK (tested with 3.74)
+anthropic>=2.0        # module 02: official Anthropic SDK (tested with 2.23)
+pydantic-settings>=2.4  # module 02: typed settings from environment / .env
