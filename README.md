@@ -3,7 +3,7 @@
 A practical portfolio demonstrating the skills of an **Applied AI Engineer**: building
 reliable, tested software around large language models.
 
-> **Status:** scaffolding and modules 01–03 complete. Modules are implemented one at a time — see the
+> **Status:** scaffolding and modules 01–04 complete. Modules are implemented one at a time — see the
 > [roadmap](docs/roadmap.md).
 
 ## What this repository demonstrates
@@ -13,7 +13,7 @@ reliable, tested software around large language models.
 | 01 | [`01_python_foundations`](01_python_foundations/) | Typed, modular Python for AI work: config, data models, async basics |
 | 02 | [`02_llm_apis`](02_llm_apis/) | OpenAI and Anthropic Claude API integration behind a common interface |
 | 03 | [`03_function_calling`](03_function_calling/) | Tool schemas, model-requested tool calls, safe execution |
-| 04 | [`04_agents`](04_agents/) | Agent loop, planning, orchestration, stop conditions |
+| 04 | [`04_agents`](04_agents/) | Bounded agent loop, memory, handoff, orchestration, stop conditions |
 | 05 | [`05_mcp`](05_mcp/) | Model Context Protocol server and client |
 | 06 | [`06_rag`](06_rag/) | Chunking, embeddings, vector search, grounded answers |
 | 07 | [`07_context_engineering`](07_context_engineering/) | Token budgeting, prompt caching, history compaction |

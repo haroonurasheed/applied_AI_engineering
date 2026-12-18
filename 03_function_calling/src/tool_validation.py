@@ -99,6 +99,8 @@ def parse_arguments(
         ) from exc
     except RecursionError as exc:
         raise ToolArgumentError("invalid_json", "arguments are nested too deeply") from exc
+    except (TypeError, ValueError) as exc:
+        raise ToolArgumentError("invalid_json", "arguments are not JSON-serialisable") from exc
     if not isinstance(decoded, dict):
         raise ToolArgumentError("not_an_object", "arguments must be a JSON object")
     return decoded

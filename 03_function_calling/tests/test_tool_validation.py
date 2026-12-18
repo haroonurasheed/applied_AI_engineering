@@ -84,3 +84,11 @@ def test_problems_never_echo_input_values() -> None:
         validate_arguments(ADD, {"a": "SECRET-VALUE-123"})
     assert "SECRET-VALUE-123" not in str(info.value)
     assert all("SECRET-VALUE-123" not in p for p in info.value.problems)
+
+
+def test_circular_mapping_is_rejected_not_raised() -> None:
+    circular: dict[str, object] = {}
+    circular["self"] = circular
+    with pytest.raises(ToolArgumentError) as info:
+        parse_arguments(circular)
+    assert info.value.kind == "invalid_json"

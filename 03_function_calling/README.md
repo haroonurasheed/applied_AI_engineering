@@ -1,6 +1,6 @@
 # 03 — LLM Function Calling and Tool Execution
 
-**Status:** complete · 147 offline tests · 98% coverage of `src/` · `ruff` and `mypy --strict` clean ·
+**Status:** complete · 148 offline tests · 98% coverage of `src/` · `ruff` and `mypy --strict` clean ·
 **not yet verified against the live APIs** (see [Limitations](#limitations-and-open-items))
 
 A provider-neutral tool layer (definitions → registry → validated, bounded execution) and a bounded

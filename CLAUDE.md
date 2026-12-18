@@ -67,7 +67,7 @@ pytest                       # unit tests only (integration tests are skipped by
 pytest --cov                 # with coverage
 pytest -m integration        # real API calls; requires credentials in .env
 ruff check . && ruff format --check .
-scripts/typecheck.sh   # mypy --strict per module (each package is named `src`; shims module 02 as `llm_apis` for 03)
+scripts/typecheck.sh   # mypy --strict per module (each package is named `src`; shims 02 as `llm_apis` and 03 as `function_calling`)
 ```
 
 - Tests live in `NN_module/tests/` and are named `test_*.py`.
