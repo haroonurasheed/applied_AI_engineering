@@ -1,0 +1,15 @@
+#!/usr/bin/env sh
+# Blocks commits that stage a secret or a .env file, and commits made directly on main.
+# Enable with: git config core.hooksPath .githooks   (bypass in an emergency: git commit --no-verify)
+set -eu
+root="$(git rev-parse --show-toplevel)"
+cd "$root/10_git_workflow"
+py="${PYTHON:-python3}"
+"$py" -m src.checks secrets --staged
+branch="$(git branch --show-current)"
+if [ "$branch" = "main" ] && [ -z "${ALLOW_COMMIT_TO_MAIN:-}" ]; then
+  echo "pre-commit: do not commit directly to main; create a branch (git switch -c feat/<name>)" >&2
+  echo "            (set ALLOW_COMMIT_TO_MAIN=1 to override, e.g. for the first commit of a repo)" >&2
+  exit 1
+fi
+"$py" -m src.checks branch >/dev/null

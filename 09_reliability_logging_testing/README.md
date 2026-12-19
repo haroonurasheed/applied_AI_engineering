@@ -104,3 +104,15 @@ failures fall back to a minimal line instead of raising.
 * The eval harness has no persistence of baselines (you pass a previous `EvalReport`), no statistics beyond pass
   rate and flakiness, and the LLM judge is untested against live models (offline fakes only).
 * Idempotency of retried operations is the caller's responsibility.
+
+### Documented future improvements (deliberately not implemented)
+
+* Centralised logging across services (shipping JSON logs to one backend).
+* Distributed tracing and correlation ids propagated across services.
+* Persistent evaluation baselines (store and compare reports over time).
+* Async variants of retry and the circuit breaker.
+* Circuit-breaker metrics and monitoring.
+* Better logging-context propagation across worker threads.
+
+`SECRET_PATTERNS` in `redaction.py` is public so Module 10's repository secret scan reuses the same
+patterns (additive change; `_PATTERNS` is kept).

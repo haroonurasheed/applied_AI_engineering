@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Least privilege: the jobs only read the repository. No secrets are used anywhere in this
+# workflow; tests never call real LLM APIs (integration tests are deselected by pytest config).
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types, tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff lint
+        run: ruff check .
+      - name: Ruff format check
+        run: ruff format --check .
+      - name: Type check (mypy --strict per module)
+        run: scripts/typecheck.sh
+      - name: Tests (offline, no API calls)
+        run: pytest
+      - name: Secret scan
+        working-directory: 10_git_workflow
+        run: python -m src.checks secrets
+      - name: Branch name
+        if: github.event_name == 'pull_request'
+        working-directory: 10_git_workflow
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: python -m src.checks branch "$HEAD_REF"
+      - name: Conventional Commits
+        if: github.event_name == 'pull_request'
+        working-directory: 10_git_workflow
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python -m src.checks commits "$BASE_SHA..$HEAD_SHA"

@@ -80,9 +80,9 @@ scripts/typecheck.sh   # mypy --strict per module (each package is named `src`; 
 
 ## Git practices
 
-- Default branch is `main`. CI (GitHub Actions) is added in the final phase (module 10).
+- Default branch is `main`. CI (GitHub Actions) lives in `.github/workflows/ci.yml`; see `10_git_workflow/README.md` for the branch, commit, PR and hook conventions.
 - Branch per module/feature: `feat/02-llm-apis`. Do not commit directly to `main` once the repo is public.
-- Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:`.
+- Conventional Commits: `feat:`, `fix:`, `docs:`, `test:`, `refactor:`, `chore:` (also `ci:`, `build:`, `perf:`, `style:`, `revert:`); validated by `10_git_workflow` (`python -m src.checks commit-msg|commits|branch|secrets`).
 - Small, focused commits. Commit only when asked.
 
 ## Working agreement for Claude

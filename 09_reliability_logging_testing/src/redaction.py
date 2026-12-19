@@ -33,11 +33,13 @@ _SENSITIVE_KEY = re.compile(
 _KEY_VALUE = re.compile(
     r"(?i)\b(api[_-]?key|token|secret|password|passwd)(\s*[=:]\s*)([^\s,;&\"']+)"
 )
-_PATTERNS = (
-    re.compile(r"sk-(?:ant-)?[A-Za-z0-9_\-]{8,}"),
-    re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=\-]{8,}"),
-    re.compile(r"eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]*"),
-)
+SECRET_PATTERNS: dict[str, re.Pattern[str]] = {
+    "api-key": re.compile(r"sk-(?:ant-)?[A-Za-z0-9_\-]{8,}"),
+    "bearer-token": re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._~+/=\-]{8,}"),
+    "jwt": re.compile(r"eyJ[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]{8,}\.[A-Za-z0-9_\-]*"),
+}
+"""Named secret shapes (public so other tools, e.g. Module 10's repository scan, reuse them)."""
+_PATTERNS = tuple(SECRET_PATTERNS.values())
 _EMAIL = re.compile(r"[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}")
 
 

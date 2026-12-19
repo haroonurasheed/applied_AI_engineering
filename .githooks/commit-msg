@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# Validates the commit message (Conventional Commits). Enable with:
+#   git config core.hooksPath .githooks
+set -eu
+root="$(git rev-parse --show-toplevel)"
+message_file="$(cd "$(dirname "$1")" && pwd)/$(basename "$1")"
+cd "$root/10_git_workflow"
+exec "${PYTHON:-python3}" -m src.checks commit-msg "$message_file"

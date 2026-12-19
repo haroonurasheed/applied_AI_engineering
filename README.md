@@ -3,7 +3,7 @@
 A practical portfolio demonstrating the skills of an **Applied AI Engineer**: building
 reliable, tested software around large language models.
 
-> **Status:** scaffolding and modules 01–09 complete. Modules are implemented one at a time — see the
+> **Status:** scaffolding and modules 01–10 complete. Modules are implemented one at a time — see the
 > [roadmap](docs/roadmap.md).
 
 ## What this repository demonstrates
@@ -19,7 +19,7 @@ reliable, tested software around large language models.
 | 07 | [`07_context_engineering`](07_context_engineering/) | Token estimation, hard-guaranteed context budgets, history summarisation, prompt-cache diagnostics |
 | 08 | [`08_fastapi_service`](08_fastapi_service/) | Authenticated FastAPI service: chat, SSE streaming, tools, RAG, uniform error handling |
 | 09 | [`09_reliability_logging_testing`](09_reliability_logging_testing/) | Generic retry + circuit breaker, redacted JSON logging, failure injection, eval harness |
-| 10 | [`10_git_workflow`](10_git_workflow/) | Branching, Conventional Commits, PR and review practice |
+| 10 | [`10_git_workflow`](10_git_workflow/) | Branching, Conventional Commits, PR template, review checklist, CI workflow, git hooks, secret scan |
 
 Modules 09 and 10 are *cross-cutting*: their practices apply from module 01 onward, and their
 dedicated directories hold the shared utilities and write-ups.
@@ -59,7 +59,7 @@ Verify the toolchain:
 
 ```bash
 python --version                   # 3.12.x or later
-pytest                             # offline unit tests for modules 01–09 (integration tests are opt-in)
+pytest                             # offline unit tests for modules 01–10 (integration tests are opt-in)
 ruff check .
 ```
 
@@ -74,6 +74,8 @@ See [`.env.example`](.env.example) for the full list. Keys are never hardcoded o
 2. Work on one module per branch (`feat/02-llm-apis`).
 3. Run `pytest`, `ruff check .`, `ruff format --check .` and `scripts/typecheck.sh` before committing.
 4. Use Conventional Commits.
+5. Optional local guard rails: `git config core.hooksPath .githooks` (see [`10_git_workflow`](10_git_workflow/)).
+   CI (`.github/workflows/ci.yml`) runs the same checks on every push to `main` and every pull request.
 
 ## License
 
