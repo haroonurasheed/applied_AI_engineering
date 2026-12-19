@@ -3,7 +3,7 @@
 A practical portfolio demonstrating the skills of an **Applied AI Engineer**: building
 reliable, tested software around large language models.
 
-> **Status:** scaffolding and modules 01–08 complete. Modules are implemented one at a time — see the
+> **Status:** scaffolding and modules 01–09 complete. Modules are implemented one at a time — see the
 > [roadmap](docs/roadmap.md).
 
 ## What this repository demonstrates
@@ -18,7 +18,7 @@ reliable, tested software around large language models.
 | 06 | [`06_rag`](06_rag/) | Chunking, embeddings, NumPy vector search, grounded answers with verified citations, retrieval evaluation |
 | 07 | [`07_context_engineering`](07_context_engineering/) | Token estimation, hard-guaranteed context budgets, history summarisation, prompt-cache diagnostics |
 | 08 | [`08_fastapi_service`](08_fastapi_service/) | Authenticated FastAPI service: chat, SSE streaming, tools, RAG, uniform error handling |
-| 09 | [`09_reliability_logging_testing`](09_reliability_logging_testing/) | Retries, structured logging, mocking LLMs, evaluation tests |
+| 09 | [`09_reliability_logging_testing`](09_reliability_logging_testing/) | Generic retry + circuit breaker, redacted JSON logging, failure injection, eval harness |
 | 10 | [`10_git_workflow`](10_git_workflow/) | Branching, Conventional Commits, PR and review practice |
 
 Modules 09 and 10 are *cross-cutting*: their practices apply from module 01 onward, and their
@@ -59,7 +59,7 @@ Verify the toolchain:
 
 ```bash
 python --version                   # 3.12.x or later
-pytest                             # offline unit tests for modules 01–08 (integration tests are opt-in)
+pytest                             # offline unit tests for modules 01–09 (integration tests are opt-in)
 ruff check .
 ```
 
