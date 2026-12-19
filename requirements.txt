@@ -11,3 +11,5 @@ mcp>=2.0              # module 05: official MCP Python SDK (v2 API; tested with 
 jsonschema>=4.20      # module 05: validate arguments against a server's JSON Schema (also an mcp dependency)
 anyio>=4.0            # module 05: async primitives used with the MCP SDK (also an mcp dependency)
 numpy>=2.0            # module 06: in-memory vector index (tested with 2.5)
+fastapi>=0.115        # module 08: web framework (tested with 0.168; its TestClient needs httpx/httpx2)
+uvicorn>=0.30         # module 08: ASGI server (tested with 0.58; also an mcp dependency)

@@ -3,7 +3,7 @@
 A practical portfolio demonstrating the skills of an **Applied AI Engineer**: building
 reliable, tested software around large language models.
 
-> **Status:** scaffolding and modules 01–06 complete. Modules are implemented one at a time — see the
+> **Status:** scaffolding and modules 01–08 complete. Modules are implemented one at a time — see the
 > [roadmap](docs/roadmap.md).
 
 ## What this repository demonstrates
@@ -16,8 +16,8 @@ reliable, tested software around large language models.
 | 04 | [`04_agents`](04_agents/) | Bounded agent loop, memory, handoff, orchestration, stop conditions |
 | 05 | [`05_mcp`](05_mcp/) | MCP server over the tool registry, client, MCP tools used by agents |
 | 06 | [`06_rag`](06_rag/) | Chunking, embeddings, NumPy vector search, grounded answers with verified citations, retrieval evaluation |
-| 07 | [`07_context_engineering`](07_context_engineering/) | Token budgeting, prompt caching, history compaction |
-| 08 | [`08_fastapi_service`](08_fastapi_service/) | Serving AI features over HTTP with FastAPI (incl. streaming) |
+| 07 | [`07_context_engineering`](07_context_engineering/) | Token estimation, hard-guaranteed context budgets, history summarisation, prompt-cache diagnostics |
+| 08 | [`08_fastapi_service`](08_fastapi_service/) | Authenticated FastAPI service: chat, SSE streaming, tools, RAG, uniform error handling |
 | 09 | [`09_reliability_logging_testing`](09_reliability_logging_testing/) | Retries, structured logging, mocking LLMs, evaluation tests |
 | 10 | [`10_git_workflow`](10_git_workflow/) | Branching, Conventional Commits, PR and review practice |
 
@@ -59,7 +59,7 @@ Verify the toolchain:
 
 ```bash
 python --version                   # 3.12.x or later
-pytest                             # offline unit tests for modules 01–06 (integration tests are opt-in)
+pytest                             # offline unit tests for modules 01–08 (integration tests are opt-in)
 ruff check .
 ```
 

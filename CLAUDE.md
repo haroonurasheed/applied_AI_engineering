@@ -42,7 +42,7 @@ Do not scaffold or implement later modules ahead of time.
   verified against the official provider documentation when implementing an integration.
 - Add a dependency only in the module that needs it, and pin a minimum version in `requirements.txt`.
 - Later modules reuse earlier ones through import aliases registered in their `src/__init__.py`
-  (03 → `llm_apis`, 04 → `function_calling`, 05 → `agents`, 06 → `function_calling`); tests alias their own module under a unique
+  (03 → `llm_apis`, 04 → `function_calling`, 05 → `agents`, 06 → `function_calling`, 07 → `llm_apis`, 08 → `rag_pipeline` and `context_eng`); tests alias their own module under a unique
   name (never `mcp`, which is the SDK). `scripts/typecheck.sh` shims the aliases for mypy.
 
 ## Security requirements
